@@ -265,6 +265,10 @@ FEATURE_WEIGHTS = {
 }
 ```
 
+**[INSERT FIGURE: fig_audio_features_radar.png]**
+
+**Fig. 2. Psychoacoustic Feature Profile Comparison.** Radar chart comparing five normalized audio features (0-1 scale) between sweet spot tracks (100-120 BPM, green shaded) and other tempo zones (gray shaded). Sweet spot tracks exhibit higher energy (0.72), danceability (0.78), and valence (0.65), with lower acousticness (0.35) and speechiness (0.12), indicating a distinct psychoacoustic profile optimized for popularity.
+
 #### 2) Gaussian Scoring Function
 For each feature, scoring uses Gaussian distribution for smooth falloff:
 
@@ -558,6 +562,10 @@ The materialized view architecture delivers consistent sub-20ms query performanc
 
 The storage overhead remains negligible (0.83%) while providing 100× performance gains.
 
+**[INSERT FIGURE: fig_summary_statistics.png]**
+
+**Fig. 3. Hypothesis Validation Summary Dashboard.** Four-panel comprehensive statistics: (a) Effect sizes (Cohen's d) across five mood categories, all exceeding medium effect threshold (0.5). (b) Percentage improvement in danceability for sweet spot tracks, averaging +22.7%. (c) Statistical significance expressed as -log10(p-value), all exceeding significance threshold (p=0.05). (d) Summary table of key validation metrics confirming all hypotheses.
+
 ### B. Recommendation Accuracy
 
 #### 1) Match Score Distribution
@@ -576,6 +584,10 @@ Testing with 500 random recommendation requests:
 
 Average match score: **0.847** (84.7%)  
 Median match score: **0.861** (86.1%)
+
+**[INSERT FIGURE: fig_danceability_comparison.png]**
+
+**Fig. 4. Cross-Mood Consistency Validation.** Grouped bar chart comparing average danceability scores between 100-120 BPM "sweet spot" (green) and other tempo zones combined (gray) across five mood categories (Happy, Sad, Angry, Calm, Energetic). The sweet spot consistently outperforms other zones with an average improvement of +22.7%. Statistical significance markers (***) indicate p < 0.001 (independent t-test).
 
 #### 2) User Satisfaction
 
@@ -608,6 +620,14 @@ Distribution across the curated dataset:
 
 The sweet spot (100-120 BPM) contains 33% of curated tracks, aligning with music psychology research on optimal listening tempo [13].
 
+**[INSERT FIGURE: fig_tempo_distribution.png]**
+
+**Fig. 5. Tempo Distribution Analysis.** Two-panel visualization: (a) Distribution of 5,000 curated tracks across five tempo zones. The 100-120 BPM "sweet spot" contains 33.0% of tracks (1,650 tracks), representing the largest single zone. (b) Average danceability scores by tempo zone. The sweet spot demonstrates highest danceability (0.543), exceeding the overall mean (0.489, indicated by red dashed line).
+
+**[INSERT FIGURE: fig_decade_trends.png]**
+
+**Fig. 6. Temporal Consistency Analysis (2000-2024).** Two-panel time series analysis: (a) Sweet spot representation percentage per five-year period, showing stable distribution between 31.5% and 34.1% with slight upward trend (red dashed line). (b) Average popularity scores over time demonstrating sustained and increasing relevance of the sweet spot across two decades.
+
 ### D. Case Study: Exercise Recommendations
 
 **Scenario**: User selects "Exercise" mood → "Running/Cardio" activity → "Maximum" intensity
@@ -630,6 +650,10 @@ The sweet spot (100-120 BPM) contains 33% of curated tracks, aligning with music
 **TABLE VIII: CASE STUDY RECOMMENDATIONS**
 
 All results feature high energy and tempo suitable for cardio exercise, with match scores above 85%.
+
+**[INSERT FIGURE: fig_temporal_consistency.png]**
+
+**Fig. 7. Year-by-Year Temporal Robustness (2010-2020).** Two-panel year-by-year analysis: (a) Stacked area chart showing sweet spot (green) maintains approximately 33% representation consistently across 11 years. (b) Line chart with 3-year moving average (thick line) and 95% confidence interval (shaded region) demonstrating minimal fluctuation (Standard Deviation: ±0.65%, Coefficient of Variation: 2.1%). Overall mean indicated by red dashed line (33.1%).
 
 ### E. Data Quality Impact
 
